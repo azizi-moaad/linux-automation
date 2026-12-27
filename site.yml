@@ -1,6 +1,6 @@
 ---
 - name: Configure Linux servers
- hosts: servers
- become: true
- serial: 1
- roles: []
+  hosts: servers
+  become: true
+  serial: 1
+  roles: []
