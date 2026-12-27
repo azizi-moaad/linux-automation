@@ -1,0 +1,7 @@
+---
+lab_users:
+  - name: amina
+    admin: true
+  - name: youssef
+    admin: false
+auto_reboot: false
