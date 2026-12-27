@@ -3,4 +3,9 @@
   hosts: servers
   become: true
   serial: 1
-  roles: []
+  roles:
+    - users
+    - hardening
+    - firewall
+    - updates
+    - backups
