@@ -1,0 +1,19 @@
+---
+- name: Copy the newest backups to the control node
+  hosts: servers
+  become: true
+  tasks:
+    - name: List archives
+      ansible.builtin.find:
+        paths: /var/backups/server
+        patterns: "*.tar.gz"
+      register: found
+
+    - name: Fetch the newest archive and its checksum
+      ansible.builtin.fetch:
+        src: "{{ (found.files | sort(attribute='mtime') | last).path }}{{ item }}"
+        dest: "backups/{{ inventory_hostname }}/"
+        flat: true
+      loop:
+        - ""
+        - ".sha256"
