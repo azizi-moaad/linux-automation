@@ -37,8 +37,32 @@ ansible-playbook fetch-backups.yml -K
 - UFW is active on both servers with only port 22 allowed in
 - A backup made on srv01 passed its checksum, and the restored `/etc/hostname` matched the original
 - The GitHub Actions checks pass
+- SSH login without a key is refused
+- A repeat run of the playbook reports `changed=0`
 
 Screenshots are in [`screenshots/`](screenshots/). Problems I hit are in [`docs/troubleshooting.md`](docs/troubleshooting.md).
+
+## Screenshots
+
+### Idempotent run
+
+![Idempotent run](screenshots/zerochanges.png)
+
+### Password login refused
+
+![Password login refused](screenshots/permissiondenied.png)
+
+### Firewall status
+
+![Firewall status](screenshots/ufw-status.png)
+
+### Restore test
+
+![Restore test](screenshots/restore-test.png)
+
+### GitHub Actions
+
+![GitHub Actions](screenshots/actions-green.png)
 
 ## Limits
 
