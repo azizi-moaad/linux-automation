@@ -1,0 +1,27 @@
+---
+- name: Upgrade installed packages
+  ansible.builtin.apt:
+    upgrade: safe
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install unattended upgrades
+  ansible.builtin.apt:
+    name: unattended-upgrades
+
+- name: Turn on automatic security updates
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    mode: "0644"
+
+- name: Check whether a reboot is needed
+  ansible.builtin.stat:
+    path: /var/run/reboot-required
+  register: updates_reboot_file
+
+- name: Reboot if needed and allowed
+  ansible.builtin.reboot:
+  when: updates_reboot_file.stat.exists and auto_reboot
