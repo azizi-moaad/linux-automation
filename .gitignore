@@ -1,4 +1,4 @@
-backups/
+/backups/
 *.retry
 *.tar.gz
 *.sha256
