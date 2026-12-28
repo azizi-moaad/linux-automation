@@ -1,0 +1,14 @@
+---
+name: Lint
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Ansible
+        run: pip install ansible ansible-lint
+      - name: Check syntax
+        run: ansible-playbook site.yml fetch-backups.yml --syntax-check
+      - name: Lint
+        run: ansible-lint
